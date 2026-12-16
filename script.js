@@ -248,37 +248,6 @@ function navigate(page) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 initVillaScrollPageNavigation();
 
 if (document.readyState === 'loading') {
@@ -286,3 +255,44 @@ if (document.readyState === 'loading') {
 } else {
   initVillaScrollEffects();
 }
+
+
+
+
+
+
+
+
+
+// Light/Dark mode with saved preference
+function applyTheme(theme) {
+  document.body.setAttribute('data-theme', theme);
+  const button = document.getElementById('themeToggle');
+  if (button) {
+    button.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+    button.setAttribute('aria-label', theme === 'dark' ? 'Byt till ljust tema' : 'Byt till mörkt tema');
+  }
+}
+function toggleTheme() {
+  const current = document.body.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('villaLiljeroTheme', next); } catch (e) {}
+}
+(function initTheme() {
+  let saved = 'light';
+  try { saved = localStorage.getItem('villaLiljeroTheme') || 'light'; } catch (e) {}
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => applyTheme(saved), { once: true });
+  } else { applyTheme(saved); }
+})();
+
+
+
+
+
+
+
+
+
+
