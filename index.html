@@ -2,7 +2,9 @@
 <!doctype html>
 <html lang="sv">
 <head>
+ <link rel="preconnect" href="https://elfsight.com" crossorigin> 
 <link rel="stylesheet" href="style.css">
+<script src="https://elfsightcdn.com/platform.js" async></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,6 +12,13 @@
 <meta name="google-site-verification" content="tlM3-EkIrPYTu1rxlWZvU-Bs-ftGFNH1nR0ozC8lFN0" />
 </head>
   <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+
+
+
+
+
 
     <div class="rightsidebar"></div>
 
@@ -42,36 +51,7 @@
 
 
 
-<div class="language-dropdown">
 
-    <button class="language-button" onclick="toggleLanguageMenu()">
-
-        <img id="currentFlag" src=sweden.png>
-        <span id="currentLanguage">Svenska</span>
-
-        <span class="arrow">▼</span>
-
-    </button>
-
-
-    <div class="language-menu" id="languageMenu">
-
-        <div onclick="changeLanguage('sv','sweden.png','Svenska')">
-            <img src="sweden.png">
-            Svenska
-        </div>
-
-
-        <div onclick="changeLanguage('en','uk.png','English')">
-            <img src="uk.png">
-            English
-        </div>
-
-
-        <div onclick="changeLanguage('de','germany.png','Deutsch')">
-            <img src="germany.png">
-            Deutsch
-        </div>
 
     </div>
 
@@ -88,7 +68,7 @@
 
 
     <header class="headerpanel">
-      <a href="#" onclick="navigate('hem')" data-discover="true" ><h1 class="hemsidetitel">Villa Liljero</h1></a>
+      <a href="#" onclick="event.preventDefault(); navigate('hem')" data-discover="true" ><div class="neon-container"><h1 class="hemsidetitel">Villa Liljero</h1></div></a>
       
       
       
@@ -127,18 +107,19 @@
 
 
        
-        <ul id="myLinks">
+        <ul id="myLinks"> 
     
-  <li> <a id="hem" href="#hem" onclick="navigate('hem')"  class="nav-link activeclass" data-discover="true">Hem</a></li>
+      <li> <a id="hem" href="#" onclick="event.preventDefault(); navigate('hem')" data-discover="true" class="nav-link activeclass">Hem</a></li>
+
      
-    <li> <a id="kontakt" href="#kontakt" onclick="navigate('kontakt')" data-discover="true" class="nav-link">Kontakt</a> </li>
+    <li> <a id="kontakt" href="#" onclick="event.preventDefault(); navigate('kontakt')" data-discover="true" class="nav-link">Kontakt</a> </li>
       
-   <li> <a id="airbnb" href="#airbnb" onclick="navigate('airbnb')" data-discover="true" class="nav-link">AirBnB</a> </li> 
+   <li> <a id="airbnb" href="#" onclick="event.preventDefault(); navigate('airbnb')" data-discover="true" class="nav-link">AirBnB</a> </li> 
     
-   <li> <a id="blogg" href="#blogg" onclick="navigate('blogg')" data-discover="true" class="nav-link">Blogg</a> </li>
+   <li> <a id="blogg" href="#" onclick="event.preventDefault(); navigate('blogg')" data-discover="true" class="nav-link">Blogg</a> </li>
 
   
-   <li> <a id="review" href="#galleri&läge" onclick="navigate('review')" data-discover="true" class="nav-link">Galleri & läge</a> </li>
+   <li> <a id="review" href="#" onclick="event.preventDefault(); navigate('review')" data-discover="true" class="nav-link">Galleri & läge</a> </li>
 
 
   </ul>
@@ -178,7 +159,7 @@
 
 </header>
 
-<a href="#" onclick="navigate('hem')" data-discover="true" ><video class="logga1" autoplay muted loop playsinline style="object-fit:cover;" onclick="togglePlay(this)">
+<a href="#" onclick="event.preventDefault(); navigate('hem')" data-discover="true" ><video class="logga1" autoplay muted loop playsinline style="object-fit:cover;" onclick="togglePlay(this)">
  
 <source src="logga1.mp4" type="video/mp4" title="logotyp">
   Din webbläsare stödjer inte video.
@@ -189,7 +170,7 @@
 
 
 
-<a href="#"><img src="uparrow.png" class="scrolltotoparrow" title="Klicka för att gå till toppen av sidan" id="scrolltotoparrow" class="active"></a>
+<a href="#" onclick="event.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});"><img src="uparrow.png" class="scrolltotoparrow" title="Klicka för att gå till toppen av sidan" id="scrolltotoparrow" class="active"></a>
 <img src="downarrow.png" class="scrolltobottomarrow" class=active onclick="scrollToBottomArrow()" id="srolltobottomarrow" title="Klicka för att gå till botten av sidan">
 
 <audio id="audioFile" loop>
@@ -224,7 +205,7 @@
 <div class="sun"></div>
 
 <!-- Elfsight Weather | Untitled Weather -->
-<div class="elfsight-app-4f41a36a-b7e8-4a2b-a663-680f49514741" data-elfsight-app-lazy title="vädervisning"></div>
+<div class="elfsight-app-4f41a36a-b7e8-4a2b-a663-680f49514741" data-elfsight-app-lazy title="vädervisning" loading="lazy"></div>
 
 </div>
 
@@ -235,20 +216,19 @@
     <script src="skroll.js"></script>
     <script src="startaochpausafilm.js"></script>
     <script src="startaochpausaljud.js"></script>
-    <script src="https://elfsightcdn.com/platform.js" async></script>
 <script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js" title="översättning mellan engelska och svenska"></script>
 <script src="mobilvymeny.js"></script>
 <script src="mobilvyskrollning.js"></script>
-<script src="väder.js"></script>
 <script src="språköversättare.js"></script>
 <script src="script.js"></script>
 <script src="framåtbakåtknappar.js"></script>
 <script src="framåtbakåtknappmarkering.js"></script>
 <script src="snabbapåladdning.js"></script>
 <script src="ändrabakgrund.js"></script>
-<script src="urländring.js"></script>
-<script src="urlrouter.js"></script>
-
-
+<!-- Removed: legacy URL/hash handler caused unwanted ## in the address bar. -->
+<!-- Removed: legacy URL/hash handler caused unwanted ## in the address bar. -->
+<!-- Removed: legacy URL/hash handler caused unwanted ## in the address bar. -->
+<script async defer src="väder.js"></script>
+<script src="navigation-fix.js"></script>
   </body>
 </html>

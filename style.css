@@ -50,6 +50,10 @@ padding:0;
 
 
 
+
+
+
+
 .activeclass {
 color:darkred;
 text-decoration:none;
@@ -70,6 +74,69 @@ list-style-type:none;
 .nav-link:hover {
 background:skyblue;
 }
+
+.activeclass:hover {
+background:skyblue;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -94,8 +161,8 @@ position:absolute;
 }
 
 h1 {
-position:absolute;
-top:5em;
+position:relative;
+top:4.25em;
 color:white;
 left:0.5em;
 
@@ -225,7 +292,7 @@ left:0.5em;
 }
 
 .indexcitat {
-top:9.25em;
+top:9.5em;
 left:1em;
 }
 
@@ -1151,7 +1218,6 @@ z-index:999;
 background-blend-mode: brightness(50%);
 filter:75%;
 
-
 }
 
 
@@ -1777,7 +1843,7 @@ top:0.5em;
 }
 
 .indexcitat {
-top:20em;
+top:21em;
 }
 
 .indexbild1 {
@@ -2204,7 +2270,7 @@ margin-top:0%;
 }  
 
 h1 {
-margin-top:4.5em;
+margin-top:2.75em;
 
 }
 
@@ -2608,3 +2674,110 @@ margin-top:4em;
 
 
 
+
+
+
+/* -------------------------------------------------------
+   Villa Liljero — smooth editorial scroll effects
+   Inspired by the restrained motion and polished pacing
+   of rasmusmattsson.com, while preserving the existing layout.
+-------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0%;
+  height: 3px;
+  z-index: 10010;
+  pointer-events: none;
+  background: linear-gradient(90deg, #d6a85f, #f3dfb4);
+  box-shadow: 0 0 10px rgba(243, 223, 180, 0.45);
+  transform-origin: left center;
+}
+
+[data-scroll-reveal] {
+  opacity: 0;
+  --reveal-y: 26px;
+  transition:
+    opacity 850ms cubic-bezier(.2,.7,.2,1),
+    transform 1000ms cubic-bezier(.2,.7,.2,1),
+    filter 1000ms cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+  filter: blur(2px);
+}
+
+[data-scroll-reveal].is-visible {
+  opacity: 1;
+  --reveal-y: 0px;
+  filter: blur(0);
+}
+
+[data-scroll-reveal] {
+  transform: translate3d(0, calc(var(--reveal-y) + var(--parallax-y, 0px)), 0)
+    scale(var(--reveal-scale, 1));
+}
+
+[data-scroll-reveal].scroll-image {
+  --reveal-scale: .985;
+}
+
+[data-scroll-reveal].scroll-image.is-visible {
+  --reveal-scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  [data-scroll-reveal],
+  [data-scroll-reveal].is-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  #scroll-progress { display: none; }
+}
+
+
+a {
+
+text-decoration:none;
+}
+
+
+nEON-LYSANDE HUVUDRUBRIK 
+
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #000;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+.hemsidetitel {
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e, 0 0 40px #ff005e, 0 0 80px #ff005e;
+    animation: glow 1.5s infinite alternate;
+    left:4.5em;
+}
+
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e, 0 0 40px #ff005e, 0 0 80px #ff005e;
+    }
+    100% {
+        text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff, 0 0 80px #00d4ff, 0 0 160px #00d4ff;
+    }
+}
