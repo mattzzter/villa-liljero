@@ -1,0 +1,23 @@
+/* Theme toggle overlay: force it above site content/stacking contexts */
+#themeToggle.theme-toggle {
+  position: fixed !important; top: 16px !important; right: 16px !important;
+  left: auto !important; bottom: auto !important;
+  z-index: 2147483647 !important; display: inline-flex !important;
+  align-items: center; justify-content: center;
+  visibility: visible !important; opacity: 1 !important;
+  pointer-events: auto !important; transform: none !important;
+  isolation: isolate; contain: none;
+  padding: 11px 16px !important; border: 1px solid #777 !important;
+  border-radius: 999px !important; background: #fff !important; color: #222 !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,.28) !important;
+  font: 600 14px/1.2 system-ui, sans-serif !important; cursor: pointer !important;
+}
+body[data-theme="dark"] { background: #171717 !important; color: #eee !important; }
+body[data-theme="dark"] #content, body[data-theme="dark"] #root { color: #eee; }
+body[data-theme="dark"] #content :is(p, li, h1, h2, h3, h4, label, blockquote) { color: #eee !important; }
+body[data-theme="dark"] #content :is(article, .card, .panel, .content-box) { background-color: #252525 !important; color: #eee !important; }
+body[data-theme="dark"] #content :is(input, textarea, select) { background: #2b2b2b !important; color: #eee !important; border-color: #666 !important; }
+body[data-theme="dark"] #content a:not(.activeclass) { color: #d7c6ff !important; }
+body[data-theme="dark"] .headerpanel, body[data-theme="dark"] .rightsidebar { background-color: #202020 !important; }
+body[data-theme="dark"] #themeToggle.theme-toggle { background: #292929 !important; color: #fff !important; border-color: #777 !important; }
+@media (max-width: 600px) { #themeToggle.theme-toggle { top: 10px !important; right: 10px !important; padding: 9px 12px !important; font-size: 12px !important; } }
