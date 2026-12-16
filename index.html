@@ -4,6 +4,7 @@
 <head>
  <link rel="preconnect" href="https://elfsight.com" crossorigin> 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme-overlay.css">
 <script src="https://elfsightcdn.com/platform.js" async></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,11 +29,12 @@
     
     <div id="root"></div>
 
+
+
+
   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Byt färgtema">🌙 Dark mode</button>
 
-
-
-  <button class="icon" onclick="myFunction()" id="menuButton">
+<button class="icon" onclick="myFunction()" id="menuButton">
     Öppna/Stäng meny ☰
 </button>
 
@@ -52,7 +54,36 @@
 
 
 
+<div class="language-dropdown">
 
+    <button class="language-button" onclick="toggleLanguageMenu()">
+
+        <img id="currentFlag" src=sweden.png>
+        <span id="currentLanguage">Svenska</span>
+
+        <span class="arrow">▼</span>
+
+    </button>
+
+
+    <div class="language-menu" id="languageMenu">
+
+        <div onclick="changeLanguage('sv','sweden.png','Svenska')">
+            <img src="sweden.png">
+            Svenska
+        </div>
+
+
+        <div onclick="changeLanguage('en','uk.png','English')">
+            <img src="uk.png">
+            English
+        </div>
+
+
+        <div onclick="changeLanguage('de','germany.png','Deutsch')">
+            <img src="germany.png">
+            Deutsch
+        </div>
 
     </div>
 
@@ -69,7 +100,7 @@
 
 
     <header class="headerpanel">
-      <a href="#" onclick="event.preventDefault(); navigate('hem')" data-discover="true" ><div class="neon-container"><h1 class="hemsidetitel">Villa Liljero</h1></div></a>
+      <a href="#" onclick="event.preventDefault(); navigate('hem')" data-discover="true" ><h1 class="hemsidetitel">Villa Liljero</h1></a>
       
       
       
@@ -120,7 +151,7 @@
    <li> <a id="blogg" href="#" onclick="event.preventDefault(); navigate('blogg')" data-discover="true" class="nav-link">Blogg</a> </li>
 
   
-   <li> <a id="galleri&läge" href="#" onclick="event.preventDefault(); navigate('galleri&läge')" data-discover="true" class="nav-link">Galleri & läge</a> </li>
+   <li> <a id="review" href="#" onclick="event.preventDefault(); navigate('review')" data-discover="true" class="nav-link">Galleri & läge</a> </li>
 
 
   </ul>
@@ -231,5 +262,6 @@
 <!-- Removed: legacy URL/hash handler caused unwanted ## in the address bar. -->
 <script async defer src="väder.js"></script>
 <script src="navigation-fix.js"></script>
+<script src="theme-overlay.js"></script>
   </body>
 </html>
