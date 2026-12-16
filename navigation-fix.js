@@ -1,6 +1,6 @@
 /* Fixes hash changes caused by legacy anchor and URL scripts. */
 (() => {
-  const pages = ['hem', 'kontakt', 'airbnb', 'blogg', 'review'];
+  const pages = ['hem', 'kontakt', 'airbnb', 'blogg', 'galleri&läge'];
   function currentIndex() {
     const active = document.querySelector('#myLinks .nav-link.activeclass');
     const i = active ? pages.indexOf(active.id) : -1;
