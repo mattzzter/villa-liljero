@@ -93,7 +93,7 @@ function initVillaScrollEffects() {
 
 
 /* Scroll-driven page navigation: move through the menu in its existing order. */
-const villaPageOrder = ['hem', 'kontakt', 'airbnb', 'blogg', 'review'];
+const villaPageOrder = ['hem', 'kontakt', 'airbnb', 'blogg', 'galleri&läge'];
 let villaScrollNavigationLocked = false;
 let villaScrollNavigationUnlockTimer = null;
 
@@ -159,7 +159,7 @@ function initVillaScrollPageNavigation() {
 }
 
 function navigate(page) {
-  const pages = ['hem', 'kontakt', 'airbnb', 'blogg', 'review'];
+  const pages = ['hem', 'kontakt', 'airbnb', 'blogg', 'galleri&läge'];
 
   if (pages.includes(page)) {
       localStorage.setItem('villaLiljeroLastPage', page);
@@ -184,7 +184,7 @@ function navigate(page) {
     document.getElementById('kontakt').classList.remove('activeclass');
     document.getElementById('airbnb').classList.remove('activeclass');
     document.getElementById('blogg').classList.remove('activeclass');
-    document.getElementById('review').classList.remove('activeclass');
+    document.getElementById('galleri&läge').classList.remove('activeclass');
 
 
   } else if (page === 'kontakt') {
@@ -193,7 +193,7 @@ function navigate(page) {
     document.getElementById('kontakt').classList.add('activeclass');
     document.getElementById('airbnb').classList.remove('activeclass');
     document.getElementById('blogg').classList.remove('activeclass');
-    document.getElementById('review').classList.remove('activeclass');
+    document.getElementById('galleri&läge').classList.remove('activeclass');
 
   } else if (page === 'airbnb') {
     content.innerHTML = '<h1>AirBnB</h1><p class="airbnbtext">AirBnB är den tjänst som används för uthyrning av stugan.<br> <br>Priset för vistelsen är 1200 kr per natt.<br> <br>För de som inte vet något om AirBnB kan tjänsten nås via denne länk:<br> <a href="https://www.airbnb.se" class="airbnblänk">https://www.airbnb.se</a></p><img src="airbnb1.jpg" class="airbnbbild1" alt=""><img src="airbnb2.png" class=airbnbbild2 alt=""><div class="sun"></div>';
@@ -201,7 +201,7 @@ function navigate(page) {
     document.getElementById('kontakt').classList.remove('activeclass');
     document.getElementById('airbnb').classList.add('activeclass');
     document.getElementById('blogg').classList.remove('activeclass');
-    document.getElementById('review').classList.remove('activeclass');
+    document.getElementById('galleri&läge').classList.remove('activeclass');
 
 
   } 
@@ -213,13 +213,13 @@ function navigate(page) {
     document.getElementById('kontakt').classList.remove('activeclass');
     document.getElementById('airbnb').classList.remove('activeclass');
     document.getElementById('blogg').classList.add('activeclass');
-    document.getElementById('review').classList.remove('activeclass');
+    document.getElementById('galleri&läge').classList.remove('activeclass');
 
   }
 
 
 
-    else if (page === 'review') {
+    else if (page === 'galleri&läge') {
     content.innerHTML =' <h1>Galleri & läge</h1>     <div class="sun"></div>    <section class="stugansutsida">   <div class="juni2026rubrik"> <h2 class="juni2026rubrik">Stugans utsida</h2> </div>    <picture> <source src="IMG_7998.avif" type="image/avif"> <img src="IMG_7998.jpg" alt="Target image" class="galleribild1" class="target-image"loading="lazy"> </picture>      <p class="lägetext">Stugan ligger på adress Lången 113. Den är byggd högt upp med bokskog, gårdar och golfbana i närheten.</p> </section>      <section> <div class="box"></div><h2 class="stugansinsida">Stugans insida</h2><h2 class="stuganpåkartan">Stugan på kartan</h2><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2206.725510495235!2d12.787609193859275!3d56.420794271605715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465184dd225cef19%3A0x855f4e2be7979d48!2zTMOlbmdlbiAxMTMsIDI2OSA5NCBCw6VzdGFk!5e0!3m2!1ssv!2sse!4v1786910680393!5m2!1ssv!2sse" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="map-respnsive"></iframe><picture><source src="insida1.avif" type="image/avif"><img src="insida1.jpg" alt="Target image" class="insida1" loading="lazy"></picture>'
 
 
@@ -232,7 +232,7 @@ function navigate(page) {
     document.getElementById('kontakt').classList.remove('activeclass');
     document.getElementById('airbnb').classList.remove('activeclass');
     document.getElementById('blogg').classList.remove('activeclass');
-        document.getElementById('review').classList.add('activeclass');
+        document.getElementById('galleri&läge').classList.add('activeclass');
 
 }
 
