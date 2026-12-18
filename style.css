@@ -161,12 +161,16 @@ position:absolute;
 }
 
 h1 {
-position:absolute;
-top:5em;
+position:relative;
+top:4.25em;
 color:white;
 left:0.5em;
 
 
+}
+
+a {
+text-decoration:none;
 }
 
 .hero {
@@ -185,9 +189,9 @@ overflow-x:hidden;
 
 ul {
 background:url('menybild4.jpeg');
-width:50em;
+width:45em;
 height:3.75em;
-left:23em;
+margin-left:7em;
 top:1.75em;
 position:absolute;
 border-radius:5px;
@@ -197,7 +201,7 @@ border-radius:5px;
 ul li {
 display:inline-block;
 top:1.5em;
-margin-right:3em;
+margin-right:2.5em;
 position:relative;
 }
 
@@ -292,7 +296,7 @@ left:0.5em;
 }
 
 .indexcitat {
-top:9.25em;
+top:9.75em;
 left:1em;
 }
 
@@ -598,7 +602,7 @@ z-index:999;
   gap: 0.25rem;
   position: absolute;
   top: 1.75em;
-  left: 23em;
+  left: 22em;
   z-index: 9999;
 }
 
@@ -652,7 +656,7 @@ position:absolute;
 
 .sun {
   left:auto;
-margin-top:3.75em;
+margin-top:0em;
 z-index:999;
 position:absolute;
 width:3em;
@@ -895,7 +899,7 @@ width:100%;
 
 .sun {
 left:60em;
-top:5em;
+top:0em;
 height:2.5em;
 }
 
@@ -1881,7 +1885,7 @@ top:150em;
 
 .sun {
 left:37em;
-top:11em;
+top:8em;
 }
 
 
@@ -2024,7 +2028,7 @@ margin-top:1em;
 
 /*IPhone se*/
 
-@media (max-width:375px) {
+@media (width:375px) {
 
 
 
@@ -2041,7 +2045,8 @@ margin-top:0%;
 
 .sun {
 left:35em;
-top:9em;
+margin-top:4em;
+position:absolute;
 }
 
 
@@ -2522,7 +2527,7 @@ margin-top:0%;
 
 .sun {
 left:35em;
-top:8.5em;
+top:6em;
 }
 
 
