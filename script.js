@@ -238,7 +238,7 @@ function navigate(page) {
 
   initVillaScrollEffects();
 
-}
+
 
 
 
