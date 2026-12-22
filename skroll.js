@@ -1,32 +1,57 @@
-function scrollToBottomArrow () {
-window.scrollTo(0,500);
+function scrollToTopArrow() {
+  window.__villaScrollArrowLocked = true;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  window.clearTimeout(window.__villaScrollArrowUnlockTimer);
+  window.__villaScrollArrowUnlockTimer = window.setTimeout(() => {
+    window.__villaScrollArrowLocked = false;
+  }, 1400);
 }
 
+function scrollToBottomArrow() {
+  window.__villaScrollArrowLocked = true;
+  window.scrollTo({
+    top: document.documentElement.scrollHeight,
+    behavior: 'auto'
+  });
+  window.clearTimeout(window.__villaScrollArrowUnlockTimer);
+  window.__villaScrollArrowUnlockTimer = window.setTimeout(() => {
+    window.__villaScrollArrowLocked = false;
+  }, 1400);
+}
 
+function activateScrollArrow(element, action) {
+  if (!element) return;
 
+  element.addEventListener('click', action);
+  element.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      action();
+    }
+  });
+}
 
+function initScrollArrows() {
+  const topArrow = document.getElementById('scrolltotoparrow');
+  const bottomArrow = document.getElementById('scrolltobottomarrow');
 
+  activateScrollArrow(topArrow, scrollToTopArrow);
+  activateScrollArrow(bottomArrow, scrollToBottomArrow);
 
+  const updateArrowVisibility = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (topArrow) topArrow.classList.toggle('is-hidden', window.scrollY <= 4);
+    if (bottomArrow) bottomArrow.classList.toggle('is-hidden', window.scrollY >= maxScroll - 4);
+  };
 
-const topLink  = document.getElementById('scrollToTopLink');
-const topImg   = document.getElementById('scrolltotoparrow');
-const bottomImg = document.getElementById('scrolltobottomarrow');
+  window.addEventListener('scroll', updateArrowVisibility, { passive: true });
+  window.addEventListener('resize', updateArrowVisibility);
+  updateArrowVisibility();
+}
 
-// scrolla till toppen
-topLink.addEventListener('click', (e) => {
-  e.preventDefault(); // hindra # från att hoppa upp direkt
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initScrollArrows, { once: true });
+} else {
+  initScrollArrows();
+}
 
-  // färg/effekt
-  topImg.classList.add('active');
-  bottomImg.classList.remove('active');
-});
-
-// scrolla till botten
-bottomImg.addEventListener('click', () => {
-  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-
-  // färg/effekt
-  bottomImg.classList.add('active');
-  topImg.classList.remove('active');
-});
