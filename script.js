@@ -98,7 +98,7 @@ let villaScrollNavigationLocked = false;
 let villaScrollNavigationUnlockTimer = null;
 
 function changeVillaPageByScroll(direction) {
-  if (villaScrollNavigationLocked) return;
+  if (villaScrollNavigationLocked || window.__villaScrollArrowLocked) return;
 
   const current = villaPageOrder.indexOf(window.currentPage || 'hem');
   const nextIndex = current + direction;
@@ -128,7 +128,7 @@ function initVillaScrollPageNavigation() {
     const movingUp = currentY < lastScrollY;
     lastScrollY = currentY;
 
-    if (villaScrollNavigationLocked) return;
+    if (villaScrollNavigationLocked || window.__villaScrollArrowLocked) return;
 
     const atBottom =
       window.innerHeight + currentY >=
@@ -147,7 +147,7 @@ function initVillaScrollPageNavigation() {
   // Also allow a scroll gesture to advance short pages that do not fill
   // the viewport and therefore cannot produce a normal scroll event.
   window.addEventListener('wheel', event => {
-    if (villaScrollNavigationLocked || event.deltaY <= 0) return;
+    if (villaScrollNavigationLocked || window.__villaScrollArrowLocked || event.deltaY <= 0) return;
 
     const atBottom =
       document.documentElement.scrollHeight <= window.innerHeight + 4 ||
